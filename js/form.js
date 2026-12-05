@@ -24,6 +24,8 @@ const submitButton = uploadForm.querySelector('.img-upload__submit');
 const previewImage = uploadForm.querySelector('.img-upload__preview img');
 const effectsPreviews = uploadForm.querySelectorAll('.effects__preview');
 
+let uploadSessionId = 0;
+
 const pristine = new Pristine(uploadForm, {
   classTo: 'img-upload__field-wrapper',
   errorTextParent: 'img-upload__field-wrapper',
@@ -149,17 +151,28 @@ const onFormSubmit = (evt) => {
     return;
   }
 
+  const submitSessionId = uploadSessionId;
+  const isSameSession = () => submitSessionId === uploadSessionId;
+
   blockSubmitButton();
   sendData(new FormData(uploadForm))
     .then(() => {
+      if (!isSameSession()) {
+        return;
+      }
+
       closeUploadForm();
       showSuccessMessage();
     })
     .catch(() => {
-      showErrorMessage();
+      if (isSameSession()) {
+        showErrorMessage();
+      }
     })
     .finally(() => {
-      unblockSubmitButton();
+      if (isSameSession()) {
+        unblockSubmitButton();
+      }
     });
 };
 
@@ -171,6 +184,8 @@ function closeUploadForm () {
 }
 
 function openUploadForm () {
+  uploadSessionId++;
+  unblockSubmitButton();
   uploadOverlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
   document.addEventListener('keydown', onDocumentKeydown);

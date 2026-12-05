@@ -13,6 +13,8 @@ const Filter = {
 const filtersContainer = document.querySelector('.img-filters');
 const filtersForm = filtersContainer.querySelector('.img-filters__form');
 
+let activeButton = filtersForm.querySelector(`.${ACTIVE_BUTTON_CLASS}`);
+
 let currentFilter = Filter.DEFAULT;
 
 const shuffle = (items) => {
@@ -42,8 +44,9 @@ const getFilteredPhotos = (photos) => {
 };
 
 const setActiveButton = (button) => {
-  filtersForm.querySelector(`.${ACTIVE_BUTTON_CLASS}`).classList.remove(ACTIVE_BUTTON_CLASS);
+  activeButton.classList.remove(ACTIVE_BUTTON_CLASS);
   button.classList.add(ACTIVE_BUTTON_CLASS);
+  activeButton = button;
 };
 
 const initFilters = (photos, onFilterChange) => {

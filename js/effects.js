@@ -58,7 +58,7 @@ const isDefaultEffect = () => currentEffect === DEFAULT_EFFECT;
 
 const applyEffect = (value) => {
   if (isDefaultEffect()) {
-    previewImage.style.filter = 'none';
+    previewImage.style.removeProperty('filter');
     return;
   }
 
@@ -96,7 +96,7 @@ const resetEffects = () => {
   currentEffect = DEFAULT_EFFECT;
   effectLevelContainer.classList.add('hidden');
   updateSlider();
-  previewImage.style.filter = 'none';
+  previewImage.style.removeProperty('filter');
 };
 
 const initEffects = () => {
